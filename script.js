@@ -32,4 +32,19 @@ overlay.addEventListener('click', closeModal);
 
 console.log(document.documentElement);
 console.log(document.head);
-console.log(document.documentElement);
+console.log(document.body);
+
+const header = document.querySelector('.header');
+const msg = document.createElement('div');
+msg.classList.add('cookie-message');
+
+msg.innerHTML =
+  'We use cookies for improved functionality and analytics. <button class="btn btn-close-cookie"> Got it! </button>';
+
+header.prepend(msg);
+
+document
+  .querySelector('.btn-close-cookie')
+  .addEventListener('click', function () {
+    header.append(msg);
+  });
