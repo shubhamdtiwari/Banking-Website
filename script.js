@@ -47,5 +47,27 @@ header.append(msg);
 document
   .querySelector('.btn-close-cookie')
   .addEventListener('click', function () {
-    msg.remove();
+    // msg.remove();
+
+    msg.parentElement.removeChild(msg)
   });
+
+// styles
+msg.style.backgroundColor = '#37383d';
+msg.style.width = '120%'
+
+// for changing height
+
+msg.style.height = Number.parseFloat(getComputedStyle(msg).height) + 30 + 'px';
+
+// btn scroll
+
+btnScrollTo.addEventListener('click', function(e){
+  const s1coord = section1.getBoundingClientRect();
+
+  window.scrollTo({
+    left: s1coord.left + window.pageXOffset,
+    top: s1coord.top + window.pageYOffset,
+    behavior: 'smooth',
+  })
+})
