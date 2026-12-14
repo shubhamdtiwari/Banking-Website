@@ -70,4 +70,8 @@ btnScrollTo.addEventListener('click', function(e){
     top: s1coord.top + window.pageYOffset,
     behavior: 'smooth',
   })
+
+  // new way
+
+  section1.scrollIntoView({behavior: 'smooth'});
 })
