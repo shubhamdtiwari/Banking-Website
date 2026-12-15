@@ -30,9 +30,9 @@ btnsOpenModal.forEach((btn) => btn.addEventListener('click', openModal));
 btnCloseModal.addEventListener('click', closeModal);
 overlay.addEventListener('click', closeModal);
 
-console.log(document.documentElement);
-console.log(document.head);
-console.log(document.body);
+// console.log(document.documentElement);
+// console.log(document.head);
+// console.log(document.body);
 
 // Adding cookies btn
 const header = document.querySelector('.header');
@@ -62,16 +62,27 @@ msg.style.height = Number.parseFloat(getComputedStyle(msg).height) + 30 + 'px';
 
 // btn scroll
 
-btnScrollTo.addEventListener('click', function(e){
+btnScrollTo.addEventListener('click', function (e) {
   const s1coord = section1.getBoundingClientRect();
 
   window.scrollTo({
     left: s1coord.left + window.pageXOffset,
     top: s1coord.top + window.pageYOffset,
     behavior: 'smooth',
-  })
+  });
 
   // new way
 
-  section1.scrollIntoView({behavior: 'smooth'});
-})
+  section1.scrollIntoView({ behavior: 'smooth' });
+});
+
+// Pagenavigation
+
+document.querySelector('.nav__links').addEventListener('click', function (e) {
+  e.preventDefault();
+
+  if (e.target.classList.contains('nav__link')) {
+    const id = e.target.getAttribute('href');
+    document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+  }
+});
