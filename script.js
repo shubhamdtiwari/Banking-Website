@@ -188,6 +188,15 @@ imgTargets.forEach((img) => imgObserver.observe(img));
 let curSlide = 0;
 const maxSlide = slides.length;
 
+// adding dot slider
+const createDots = function () {
+  slides.forEach(function (_, i) {
+    dotContainer.insertAdjacentHTML(
+      'beforeend',
+      `<button class="dots__dot" data-slide="${i}"></button>`,
+    );
+  });
+};
 
 const activateDot = function (slide) {
   document
@@ -199,12 +208,13 @@ const activateDot = function (slide) {
     .classList.add('dots__dot--active');
 };
 
+
 const goToSlide = function (slide) {
   slides.forEach(
     (s, i) => (s.style.transform = `translateX(${100 * (i - slide)}%)`),
   );
 };
-goToSlide(0);
+
 
 const nextSlide = function () {
   if (curSlide === maxSlide - 1) {
@@ -226,20 +236,16 @@ const prevSlide = function () {
   goToSlide(curSlide);
   activateDot(curSlide);
 };
+const init = function () {
+  goToSlide(0);
+  createDots();
+
+  activateDot(0);
+};
+init();
 
 btnRight.addEventListener('click', nextSlide);
 btnLeft.addEventListener('click', prevSlide);
-
-// adding dot slider
-const createDots = function () {
-  slides.forEach(function (_, i) {
-    dotContainer.insertAdjacentHTML(
-      'beforeend',
-      `<button class="dots__dot" data-slide="${i}"></button>`,
-    );
-  });
-};
-createDots();
 
 
 document.addEventListener('keydown', function (e) {
